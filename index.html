@@ -285,6 +285,17 @@
                 setLanguage('it');
             }
         });
+        window.addEventListener('load', () => {
+
+            fetch('https://portfolio-app-7onxevmw2oxqpjxldpbqxg.streamlit.app/', {
+                mode: 'no-cors'
+            });
+        
+            fetch('https://finance-d87gbpqbpjprib2nnokpym.streamlit.app/', {
+                mode: 'no-cors'
+            });
+        
+        });
     </script>
 </body>
 <div class="sidebar">
