@@ -262,16 +262,18 @@
         <div class="lang-switch">
             <button class="lang-btn active" onclick="setLanguage('it')">IT</button>
             <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="setLanguage('de')">DE</button>
         </div>
     </div>
 
     <!-- Contenuto centrale -->
     <div class="container">
-        <h1 data-it="Benvenuto nel mio spazio web" data-en="Welcome to my web space">Benvenuto nel mio spazio web</h1>
+        <h1 data-it="Benvenuto nel mio spazio web" data-en="Welcome to my web space" data-de="Willkommen auf meiner Website">Benvenuto nel mio spazio web</h1>
         
         <p
             data-it="Strumenti interattivi per l'analisi finanziaria e la gestione del portafoglio"
-            data-en="Interactive tools for financial analysis and portfolio management">
+            data-en="Interactive tools for financial analysis and portfolio management"
+            data-de="Interaktive Tools für Finanzanalysen und Portfoliomanagement">
             Strumenti interattivi per l'analisi finanziaria e la gestione del portafoglio
         </p>
         <video class="app-preview" autoplay loop muted playsinline controls preload="auto">
@@ -282,7 +284,8 @@
         <!-- <p data-it="Clicca sul Portfolio per avviarla ed inserire i tuoi dati" data-en="Click the portfolio to launch it and enter your data">Clicca sul Portfolio per avviarla ed inserire i tuoi dati</p> -->
         <p
         data-it="Scopri le mie applicazioni finanziarie sviluppate in Python e Streamlit"
-        data-en="Discover my financial applications developed with Python and Streamlit">
+        data-en="Discover my financial applications developed with Python and Streamlit"
+        data-de="Entdecke meine mit Python und Streamlit entwickelten Finanzanwendungen">
         Scopri le mie applicazioni finanziarie sviluppate in Python e Streamlit
         </p>
 
@@ -296,27 +299,34 @@
 
     <script>
         function setLanguage(lang) {
+        
             document.querySelectorAll('[data-it]').forEach(el => {
                 el.innerHTML = el.getAttribute('data-' + lang);
             });
-
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            if(lang === 'it') {
-                document.querySelector("button[onclick*='it']").classList.add('active');
-            } else {
-                document.querySelector("button[onclick*='en']").classList.add('active');
-            }
-
+        
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        
+            document.querySelector(
+                `button[onclick="setLanguage('${lang}')"]`
+            ).classList.add('active');
+        
             document.documentElement.lang = lang;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const userLang = navigator.language || navigator.userLanguage; 
-            if (userLang.startsWith('en')) {
+        
+            const userLang = navigator.language || navigator.userLanguage;
+        
+            if (userLang.startsWith('de')) {
+                setLanguage('de');
+            } else if (userLang.startsWith('en')) {
                 setLanguage('en');
             } else {
                 setLanguage('it');
             }
+        
         });
         window.addEventListener('load', () => {
 
